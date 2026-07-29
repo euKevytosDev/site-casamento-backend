@@ -148,7 +148,20 @@ public class AsaasService {
             body.put("callback", callback);
         }
 
-        JsonNode sub = postJson("/v3/subscriptions", body);
+        JsonNode sub;
+        try {
+            sub = postJson("/v3/subscriptions", body);
+        } catch (IllegalStateException e) {
+            // Asaas exige que successUrl use o domínio cadastrado em Minha Conta → Informações.
+            // Se o domínio estiver divergente, ainda cria a assinatura sem callback para não bloquear o checkout.
+            String msg = e.getMessage() == null ? "" : e.getMessage();
+            if (body.containsKey("callback") && msg.toLowerCase().contains("domínio cadastrado")) {
+                body.remove("callback");
+                sub = postJson("/v3/subscriptions", body);
+            } else {
+                throw e;
+            }
+        }
         String subId = sub.path("id").asText("");
         if (subId.isBlank()) {
             throw new IllegalStateException("Asaas não retornou id da assinatura.");
