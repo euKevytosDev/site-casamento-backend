@@ -33,9 +33,9 @@ public class AssinaturaService {
             MercadoPagoService mercadoPagoService,
             AsaasService asaasService,
             PresentesPadraoService presentesPadraoService,
-            @org.springframework.beans.factory.annotation.Value("${app.site-public-base-url:https://somosloven.com.br}")
+            @org.springframework.beans.factory.annotation.Value("${app.site-public-base-url:https://casamento.somosloven.com.br}")
             String sitePublicBaseUrl,
-            @org.springframework.beans.factory.annotation.Value("${mercadopago.admin-front-url:https://somosloven.com.br/admin/}")
+            @org.springframework.beans.factory.annotation.Value("${mercadopago.admin-front-url:https://casamento.somosloven.com.br/admin/}")
             String adminFrontUrl) {
         this.siteRepository = siteRepository;
         this.usuarioNoivaRepository = usuarioNoivaRepository;
@@ -43,9 +43,9 @@ public class AssinaturaService {
         this.mercadoPagoService = mercadoPagoService;
         this.asaasService = asaasService;
         this.presentesPadraoService = presentesPadraoService;
-        this.sitePublicBaseUrl = sitePublicBaseUrl == null ? "https://somosloven.com.br" : sitePublicBaseUrl.trim();
+        this.sitePublicBaseUrl = sitePublicBaseUrl == null ? "https://casamento.somosloven.com.br" : sitePublicBaseUrl.trim();
         this.adminFrontUrl = adminFrontUrl == null || adminFrontUrl.isBlank()
-                ? "https://somosloven.com.br/admin/"
+                ? "https://casamento.somosloven.com.br/admin/"
                 : adminFrontUrl.trim();
     }
 
