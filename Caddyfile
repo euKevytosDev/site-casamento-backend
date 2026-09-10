@@ -1,0 +1,5 @@
+# DNS A de api.somosloven.com.br → IP desta VM (DNS only na 1ª vez)
+api.somosloven.com.br {
+	encode gzip
+	reverse_proxy api:8080
+}

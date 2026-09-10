@@ -6,8 +6,10 @@ Fiz esse back-end porque o front sozinho não dava conta: precisava persistir da
 
 ## Em produção
 
-- API: https://site-casamento-backend-nrfb.onrender.com
-- Front (exemplo): https://rafaekevin.com.br/
+- API: https://api.somosloven.com.br
+- Front: https://somosloven.com.br / https://rafaekevin.com.br
+- Banco: Neon
+- Deploy Oracle: ver `ORACLE-DEPLOY.md` (`./scripts/deploy-api-oracle.sh`)
 - Repositório do front: [site-casamento](https://github.com/euKevytosDev/site-casamento)
 
 ## O que a API faz
@@ -28,7 +30,7 @@ Na subida, a aplicação valida se as variáveis de ambiente obrigatórias exist
 - JWT no painel admin
 - Cloudinary para imagens
 - Maven + Docker
-- Deploy na Render
+- Deploy na Oracle (`api.somosloven.com.br`); Render fica só como backup até desligar
 
 ## Organização do código
 

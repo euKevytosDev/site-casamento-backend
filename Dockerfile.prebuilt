@@ -1,0 +1,8 @@
+# Imagem leve: só JRE. O jar entra por volume (app.jar na VM).
+# NÃO use o Dockerfile com Maven na Oracle (estoura RAM no Always Free).
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+ENV PORT=8080
+ENV JAVA_OPTS="-Xmx320m -Xms64m -XX:MaxMetaspaceSize=128m -XX:MetaspaceSize=64m -Xss256k -XX:+UseSerialGC -XX:+UseContainerSupport -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Dspring.backgroundpreinitializer.ignore=true -Dspring.jmx.enabled=false"
+EXPOSE 8080
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]

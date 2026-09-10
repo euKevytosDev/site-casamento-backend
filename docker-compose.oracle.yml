@@ -1,0 +1,46 @@
+# API de casamento — Oracle Always Free
+# Banco: Neon (DB_* no .env). Sem Postgres local (libera RAM; surpresas saem da VM).
+#
+# Deploy: ./scripts/deploy-api-oracle.sh
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.prebuilt
+    container_name: loven-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      JAVA_OPTS: "-Xmx320m -Xms64m -XX:MaxMetaspaceSize=128m -XX:MetaspaceSize=64m -Xss256k -XX:+UseSerialGC -XX:+UseContainerSupport -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Dspring.backgroundpreinitializer.ignore=true -Dspring.jmx.enabled=false"
+    expose:
+      - "8080"
+    volumes:
+      - ./app.jar:/app/app.jar:ro
+    networks:
+      - loven
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: loven-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    networks:
+      - loven
+
+networks:
+  loven:
+
+volumes:
+  caddy_data:
+  caddy_config:
