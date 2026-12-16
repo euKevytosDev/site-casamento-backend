@@ -12,12 +12,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+import java.text.Collator;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -53,6 +55,13 @@ public class PresencaController {
         }
 
         List<FamiliaConvidada> familias = familiaConvidadaRepository.findBySiteIdOrderByNomeAsc(site.getId());
+        Collator collator = Collator.getInstance(Locale.forLanguageTag("pt-BR"));
+        collator.setStrength(Collator.PRIMARY);
+        familias.sort((a, b) -> collator.compare(
+                a.getNome() == null ? "" : a.getNome(),
+                b.getNome() == null ? "" : b.getNome()
+        ));
+
         List<Map<String, Object>> out = new ArrayList<>();
         for (FamiliaConvidada f : familias) {
             Map<String, Object> item = new LinkedHashMap<>();
