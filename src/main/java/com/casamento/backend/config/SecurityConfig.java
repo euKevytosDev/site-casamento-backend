@@ -52,6 +52,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/presentes/confirmar-pagamento-mp").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/presentes/*/comprar").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/admin/mercadopago/oauth/callback").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/presenca/familias", "/api/presenca/familias/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/presenca/confirmar-familia").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/recados").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/recados").permitAll()

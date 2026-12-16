@@ -35,6 +35,14 @@ public class PresencaCasamento {
     @Column(name = "data_cadastro", insertable = true, updatable = false)
     private LocalDateTime dataCadastro = LocalDateTime.now();
 
+    /** Família da lista convidada (RSVP bloqueado), se aplicável. */
+    @Column(name = "familia_id")
+    private Long familiaId;
+
+    /** Membro pré-cadastrado da família, se aplicável. */
+    @Column(name = "membro_id")
+    private Long membroId;
+
     // Construtor vazio (obrigatório Spring)
     public PresencaCasamento(){
 
@@ -86,5 +94,21 @@ public class PresencaCasamento {
 
     public void setConfirmado(Boolean confirmado) {
         this.confirmado = confirmado;
+    }
+
+    public Long getFamiliaId() {
+        return familiaId;
+    }
+
+    public void setFamiliaId(Long familiaId) {
+        this.familiaId = familiaId;
+    }
+
+    public Long getMembroId() {
+        return membroId;
+    }
+
+    public void setMembroId(Long membroId) {
+        this.membroId = membroId;
     }
 }
